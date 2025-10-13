@@ -45,9 +45,12 @@ export default function LoginForm() {
         <div class="text-red-500 text-sm">{error()?.message}</div>
       )}
 
-      <TextFieldRoot>
+      <TextFieldRoot
+        validationState={error()?.fields?.email ? "invalid" : "valid"}
+      >
         <TextFieldLabel>Email</TextFieldLabel>
         <TextField type="email" name="email" placeholder="Email" required />
+        <TextFieldErrorMessage>{error().fields.email}</TextFieldErrorMessage>
       </TextFieldRoot>
 
       <TextFieldRoot
