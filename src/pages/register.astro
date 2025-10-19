@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import LoginForm from "@/components/LoginForm";
+---
+
+<Layout title="login">
+	<main class="flex flex-col items-center justify-center h-full">
+		<div class="w-full max-w-md">
+			<h1 class="text-2xl font-bold text-center">Register</h1>
+      <LoginForm isRegister={true} client:load />
+		</div>
+	</main>
+</Layout>

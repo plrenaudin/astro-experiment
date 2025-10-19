@@ -1,4 +1,4 @@
-import { ActionError, actions, isInputError } from "astro:actions";
+import { actions, isInputError } from "astro:actions";
 import { createSignal } from "solid-js";
 import {
   TextField,
@@ -8,7 +8,7 @@ import {
 } from "./ui/textfield";
 import { Button } from "./ui/button";
 
-export default function LoginForm() {
+export default function LoginForm({ isRegister = false }) {
   const [error, setError] = createSignal<any>();
   const [loading, setLoading] = createSignal(false);
 
@@ -20,15 +20,20 @@ export default function LoginForm() {
     const formData = new FormData(e.target as HTMLFormElement);
 
     try {
-      const result = await actions.login(formData);
+      let result;
+      if (isRegister) {
+        result = await actions.register(formData);
+      } else {
+        result = await actions.login(formData);
+      }
 
       if (result.error) {
         setError(result.error);
       } else if (result.data) {
-        window.location.href = "/dashboard";
+        window.location.href = "/app";
       }
     } catch (err: any) {
-      setError(err.message || "Login failed");
+      setError(err.message || isRegister ? "Register failed" : "Login failed");
     } finally {
       setLoading(false);
     }
@@ -65,9 +70,31 @@ export default function LoginForm() {
         />
         <TextFieldErrorMessage>{error().fields.password}</TextFieldErrorMessage>
       </TextFieldRoot>
+      {isRegister && (
+        <TextFieldRoot
+          validationState={error()?.fields?.password2 ? "invalid" : "valid"}
+        >
+          <TextFieldLabel>Confirm Password</TextFieldLabel>
+          <TextField
+            type="password"
+            name="password2"
+            placeholder="Confirm Password"
+            required
+          />
+          <TextFieldErrorMessage>
+            {error().fields.password2}
+          </TextFieldErrorMessage>
+        </TextFieldRoot>
+      )}
 
       <Button type="submit" class="w-full" disabled={loading()}>
-        {loading() ? "Logging in..." : "Login"}
+        {isRegister
+          ? loading()
+            ? "Registering..."
+            : "Register"
+          : loading()
+            ? "Logging in..."
+            : "Login"}
       </Button>
     </form>
   );

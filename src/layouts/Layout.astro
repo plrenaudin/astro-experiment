@@ -1,5 +1,11 @@
 ---
+import { auth } from '@/auth';
 import '@/styles/global.css'
+import {LogoutButton} from '@/components/logoutButton'
+
+const session = await auth.api.getSession({
+    headers: Astro.request.headers,
+});
 ---
 <!doctype html>
 <html lang="en" class="dark" data-kb-theme="dark">
@@ -11,6 +17,9 @@ import '@/styles/global.css'
 		<title>Astro Basics</title>
 	</head>
 	<body class="bg-gray-950 text-gray-50">
+    <nav>
+      <LogoutButton />
+    </nav>
 		<slot />
 	</body>
 </html>

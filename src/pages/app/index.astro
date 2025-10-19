@@ -1,0 +1,11 @@
+---
+import { auth } from "@/auth";
+
+const session = await auth.api.getSession({
+    headers: Astro.request.headers,
+});
+
+console.log(session)
+---
+<h1>App</h1>
+<pre>{JSON.stringify(session, null, 2)}</pre>
