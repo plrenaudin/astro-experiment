@@ -1,11 +1,6 @@
 ---
-import { auth } from '@/auth';
 import '@/styles/global.css'
 import {LogoutButton} from '@/components/logoutButton'
-
-const session = await auth.api.getSession({
-    headers: Astro.request.headers,
-});
 ---
 <!doctype html>
 <html lang="en" class="dark" data-kb-theme="dark">
@@ -14,11 +9,11 @@ const session = await auth.api.getSession({
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+    <title>{Astro.props.title || "App"}</title>
 	</head>
 	<body class="bg-gray-950 text-gray-50">
     <nav>
-      <LogoutButton />
+      <LogoutButton client:idle />
     </nav>
 		<slot />
 	</body>

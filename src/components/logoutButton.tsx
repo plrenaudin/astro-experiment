@@ -4,11 +4,16 @@ import { Button } from "./ui/button";
 export const LogoutButton = () => {
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
-    await actions.logout(new FormData());
+
+    const result = await actions.logout(new FormData());
+
+    if (result?.data?.success) {
+      window.location.href = "/";
+    }
   };
 
   return (
-    <form action={actions.logout} onSubmit={handleSubmit} method="post">
+    <form onSubmit={handleSubmit} method="post">
       <Button type="submit">Logout</Button>
     </form>
   );

@@ -1,12 +1,7 @@
 ---
-import { auth } from "@/auth";
-
-const session = await auth.api.getSession({
-  query: { disableCookieCache:true },
-  headers: Astro.request.headers,
-});
-
-console.log(Astro.request.headers, session)
+import Layout from "@/layouts/Layout.astro";
 ---
-<h1>App</h1>
-<pre>{JSON.stringify(session, null, 2)}</pre>
+<Layout title="Home">
+  <h1>App</h1>
+  <pre>{JSON.stringify(Astro.locals.session, null, 2)}</pre>
+</Layout>

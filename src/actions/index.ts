@@ -70,14 +70,27 @@ export const server = {
     accept: "form",
     handler: async (_, context) => {
       try {
+        const cookieValue = context.cookies.get(
+          "better-auth.session_token",
+        )?.value;
         const data = await auth.api.signOut({
-          headers: context.request.headers,
+          headers: {
+            cookie: cookieValue
+              ? `better-auth.session_token=${cookieValue}`
+              : "",
+          },
         });
+        context.cookies.set("better-auth.session_token", "", {
+          path: "/",
+          httpOnly: true,
+          sameSite: "lax",
+          maxAge: 0, // Expire immediately
+          expires: new Date(0), // Set to past date
+        });
+        return data;
       } catch (e) {
         console.error(e);
       }
-      context.cookies.delete("session");
-      return { success: true };
     },
   }),
 };

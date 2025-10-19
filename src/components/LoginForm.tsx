@@ -30,7 +30,9 @@ export default function LoginForm({ isRegister = false }) {
       if (result.error) {
         setError(result.error);
       } else if (result.data) {
-        window.location.href = "/app";
+        const queryParams = new URLSearchParams(document.location.search);
+
+        window.location.href = queryParams.get("f") || "/app";
       }
     } catch (err: any) {
       setError(err.message || isRegister ? "Register failed" : "Login failed");
