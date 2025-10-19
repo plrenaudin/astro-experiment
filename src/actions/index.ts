@@ -16,17 +16,14 @@ export const server = {
 
       // Validate credentials
       try {
-        const {
-          headers,
-          response: { token },
-        } = await auth.api.signInEmail({
+        const { headers } = await auth.api.signInEmail({
           returnHeaders: true,
           body: { email, password },
           headers: context.request.headers,
         });
         // Set cookie
 
-        setSessionCookie(context, token);
+        setSessionCookie(context, headers);
       } catch (e) {
         console.error(e);
       }
@@ -54,7 +51,7 @@ export const server = {
       }),
     handler: async (input, context) => {
       const { email, password } = input;
-      const result = await auth.api.signUpEmail({
+      const { headers } = await auth.api.signUpEmail({
         returnHeaders: true,
         body: {
           email,
@@ -63,7 +60,7 @@ export const server = {
         },
       });
 
-      setSessionCookie(context, result.response.token || "");
+      setSessionCookie(context, headers);
 
       return { success: true };
     },
