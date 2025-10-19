@@ -7,7 +7,7 @@
     "build": "bunx --bun astro build",
     "preview": "bunx --bun astro preview",
     "astro": "bunx --bun astro",
-    "dbmate:create": "dbmate new placeholder",
+    "dbmate:create": "dbmate new update",
     "dbmate:migrate": "dbmate migrate",
     "dbmate:rollback": "dbmate rollback"
   },
